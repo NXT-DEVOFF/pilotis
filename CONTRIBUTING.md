@@ -35,27 +35,27 @@ Autres scripts utiles : `node scripts/render-brand.mjs` (régénère les PNG du 
 
 ## Publier une release
 
-Procédure réservée au mainteneur, à exécuter sur Windows x64 avec Node.js 24. L’exemple ci-dessous publie la version `1.4.0` : adaptez le numéro de version et le tag.
+Procédure réservée au mainteneur, à exécuter sur Windows x64 avec Node.js 24 ; les commandes ci-dessous utilisent Git Bash. L’exemple publie la version `1.4.0` : adaptez le numéro de version et le tag.
 
-1. **Préparer la version** : mettez à jour `version` dans `package.json` et `package-lock.json` (`npm version 1.4.0 --no-git-tag-version`), `CHANGELOG.md` et les noms de fichiers versionnés dans `docs/tutoriels/01-installation-et-compte.md` et `docs/MANUEL_UTILISATION.md`. Vérifiez que `npm run typecheck`, `npm test` et `npm run build` passent, poussez sur `main` et attendez que l’intégration continue soit verte.
+1. **Préparer la version** : mettez à jour `version` dans `package.json` et `package-lock.json` (`npm version 1.4.0 --no-git-tag-version`), `CHANGELOG.md` et les références versionnées dans `docs/tutoriels/01-installation-et-compte.md`, `docs/MANUEL_UTILISATION.md` et `docs/DOCUMENTATION_TECHNIQUE.md` (section 9, artefacts attendus). Vérifiez que `npm run typecheck`, `npm test` et `npm run build` passent, poussez sur `main` et attendez que l’intégration continue soit verte.
 2. **Construire les installeurs** avec l’adresse du serveur hébergé intégrée par défaut :
    ```bash
    npm ci
    PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site npm run dist
    ```
-   Le script produit `release/Pilotis-Setup-1.4.0.exe` (NSIS) et `release/Pilotis-Portable-1.4.0.exe` (portable). Vérifiez leur présence, leur taille et leur version (clic droit → **Propriétés** → **Détails**). Le dossier `release/` est ignoré par Git : les `.exe` sont joints uniquement à la release GitHub.
+   Sous PowerShell : `$env:PILOTIS_BUILD_SYNC_URL = 'https://pilotis-cloud-7nynde.freebuff.site'; npm run dist`. Le script produit `release/Pilotis-Setup-1.4.0.exe` (NSIS) et `release/Pilotis-Portable-1.4.0.exe` (portable). Vérifiez leur présence, leur taille et leur version (clic droit → **Propriétés** → **Détails**). Le dossier `release/` est ignoré par Git : les `.exe` sont joints uniquement à la release GitHub.
 3. **Créer le tag et la release** :
    ```bash
    git tag -a v1.4.0 -m "Pilotis 1.4.0"
    git push origin v1.4.0
    ```
-   Sur GitHub, créez la release à partir du tag `v1.4.0` (titre `Pilotis 1.4.0`, notes de version), puis joignez les deux fichiers avec **Attach binaries** et cliquez sur **Update release**.
+   Sur GitHub, créez la release à partir du tag `v1.4.0` (titre `Pilotis 1.4.0`, notes de version), joignez les deux fichiers avec **Attach binaries**, puis cliquez sur **Publish release** (ou **Update release** si la release est déjà publiée).
 4. **Calculer les empreintes SHA-256** :
    ```bash
    sha256sum release/Pilotis-Setup-1.4.0.exe release/Pilotis-Portable-1.4.0.exe
    ```
    Sous PowerShell : `Get-FileHash release\Pilotis-Setup-1.4.0.exe -Algorithm SHA256` (même commande pour le fichier portable). Après l’envoi, vérifiez que les tailles et les empreintes des assets sur GitHub (champ `digest` de l’API) correspondent aux fichiers locaux.
-5. **Mettre à jour le README et les notes de release** : dans la section **Téléchargement**, remplacez la version, les deux liens `https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.4.0/Pilotis-Setup-1.4.0.exe` et `https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.4.0/Pilotis-Portable-1.4.0.exe`, les tailles en Mo (octets ÷ 1 000 000, arrondi à une décimale) et le lien vers la release ; mettez à jour le badge **Télécharger** et le badge **Version**. Dans les notes de release, ajoutez le tableau des téléchargements, les tailles, les empreintes SHA-256 et les étapes d’installation (modèle : release 1.3.0). Mettez à jour `CHANGELOG.md`, poussez, puis vérifiez que l’intégration continue reste verte.
+5. **Mettre à jour le README et les notes de release** : dans la section **Téléchargement**, remplacez la version, les deux liens `https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.4.0/Pilotis-Setup-1.4.0.exe` et `https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.4.0/Pilotis-Portable-1.4.0.exe`, les tailles en Mo (octets ÷ 1 000 000, arrondi à une décimale) et le lien vers la release ; mettez à jour le badge **Télécharger**, le badge **Version** et le lien **Notes de version** (section Documentation). Dans les notes de release, ajoutez le tableau des téléchargements, les tailles, les empreintes SHA-256 et les étapes d’installation (modèle : release 1.3.0). Poussez, puis vérifiez que l’intégration continue reste verte.
 
 ## Conventions
 
