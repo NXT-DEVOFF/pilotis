@@ -7,7 +7,7 @@
 **Ce dont vous avez besoin** :
 - un ordinateur sous Windows 10 ou Windows 11 (64 bits) ;
 - une connexion Internet ;
-- le fichier d’installation fourni par l’éditeur de Pilotis : `Pilotis-Setup-1.3.0.exe` (installation classique) ou `Pilotis-Portable-1.3.0.exe` (utilisation sans installation).
+- le fichier d’installation Pilotis 1.3.0, à télécharger depuis la page des releases GitHub du projet (section **Téléchargement** du README) : `Pilotis-Setup-1.3.0.exe` (installation classique) ou `Pilotis-Portable-1.3.0.exe` (utilisation sans installation).
 
 > **Adresse du serveur.** Pilotis utilise le serveur de synchronisation hébergé `https://pilotis-cloud-7nynde.freebuff.site`. Cette adresse est déjà intégrée dans les installeurs : vous n’avez rien à configurer. N’utilisez pas d’adresse locale ou d’adresse d’exemple : elle ne permet pas de synchroniser vos données.
 

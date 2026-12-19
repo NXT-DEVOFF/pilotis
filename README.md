@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/NXT-DEVOFF/pilotis/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/t%C3%A9l%C3%A9charger-1.3.0-0b0b0c?style=flat-square" alt="Télécharger Pilotis 1.3.0"></a>
   <img src="https://img.shields.io/badge/version-1.3.0-0b0b0c?style=flat-square" alt="Version 1.3.0">
   <img src="https://img.shields.io/badge/plateforme-Windows%2010%20%2F%2011-0b0b0c?style=flat-square" alt="Windows 10 / 11">
   <img src="https://img.shields.io/badge/Electron-45-0b0b0c?style=flat-square" alt="Electron 45">
@@ -16,7 +17,14 @@
 
 **Pilotis** est une application de bureau Windows 10/11 de gestion, d’organisation et de pilotage de projets. Elle réunit un Cockpit de synthèse, la gestion complète des projets et des tâches, le planning, le calendrier, le Kanban, le Gantt, le suivi du temps, le budget, les documents, les notes, les objectifs, les risques, les automatisations, les notifications et les rapports — avec un compte utilisateur et une synchronisation multi-appareils, tout en restant utilisable hors ligne.
 
-Version actuelle : **1.3.0**
+## Téléchargement
+
+Version **1.3.0** pour Windows 10/11 (64 bits) :
+
+- **[Pilotis-Setup-1.3.0.exe](https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.3.0/Pilotis-Setup-1.3.0.exe)** — installateur classique (raccourcis sur le Bureau et dans le menu Démarrer), 139,3 Mo.
+- **[Pilotis-Portable-1.3.0.exe](https://github.com/NXT-DEVOFF/pilotis/releases/download/v1.3.0/Pilotis-Portable-1.3.0.exe)** — version portable, sans installation, 122,8 Mo.
+
+Empreintes SHA-256 et notes de version : [release Pilotis 1.3.0](https://github.com/NXT-DEVOFF/pilotis/releases/tag/v1.3.0). Le serveur de synchronisation hébergé `https://pilotis-cloud-7nynde.freebuff.site` est intégré par défaut dans les installeurs.
 
 ## Points clés
 
@@ -46,7 +54,7 @@ Des guides pas à pas complets, en français, pour prendre en main Pilotis :
 6. [Connecter TeraBox et gérer ses fichiers](docs/tutoriels/06-terabox.md)
 7. [Dépannage et questions fréquentes](docs/tutoriels/07-depannage-et-faq.md)
 
-Index et conventions : [docs/tutoriels/README.md](docs/tutoriels/README.md). Pour l’installation, utilisez l’installateur fourni par l’éditeur (`Pilotis-Setup-1.3.0.exe` ou `Pilotis-Portable-1.3.0.exe`) : le serveur de synchronisation hébergé `https://pilotis-cloud-7nynde.freebuff.site` y est déjà intégré.
+Index et conventions : [docs/tutoriels/README.md](docs/tutoriels/README.md). Pour l’installation, téléchargez l’un des deux fichiers de la section [Téléchargement](#téléchargement) : le serveur de synchronisation hébergé `https://pilotis-cloud-7nynde.freebuff.site` y est déjà intégré.
 
 ## Technologies
 
