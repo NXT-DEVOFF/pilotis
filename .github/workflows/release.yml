@@ -1,0 +1,73 @@
+name: Publication de la release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    name: Construire et publier (Windows, Node 24)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          # Le jeton de publication ne doit pas rester dans .git/config pendant le build.
+          persist-credentials: false
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Vérifier la cohérence du tag et de la version
+        id: version
+        shell: bash
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Le tag ${GITHUB_REF_NAME} ne correspond pas à la version ${version} de package.json (tag attendu : v${version})."
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Construire les installeurs Windows
+        env:
+          # Instance Pilotis Cloud hébergée intégrée par défaut dans les installeurs publiés.
+          PILOTIS_BUILD_SYNC_URL: https://pilotis-cloud-7nynde.freebuff.site
+        run: npm run dist
+      - name: Vérifier les installeurs produits
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for fichier in "release/Pilotis-Setup-${VERSION}.exe" "release/Pilotis-Portable-${VERSION}.exe"; do
+            if [ ! -f "$fichier" ]; then
+              echo "::error::Installeur manquant : $fichier"
+              exit 1
+            fi
+            ls -lh "$fichier"
+          done
+      - name: Joindre les installeurs à la release GitHub
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          fichiers=("release/Pilotis-Setup-${VERSION}.exe" "release/Pilotis-Portable-${VERSION}.exe")
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            # Release déjà présente (brouillon, publiée ou réexécution) : remplace les fichiers du même nom.
+            gh release upload "${GITHUB_REF_NAME}" "${fichiers[@]}" --clobber
+          else
+            # Première publication du tag : crée la release, envoie les fichiers et la publie.
+            gh release create "${GITHUB_REF_NAME}" "${fichiers[@]}" --title "Pilotis ${VERSION}" --generate-notes
+          fi

@@ -103,7 +103,7 @@ docs/tutoriels/  Tutoriels pas à pas (7 guides + index)
 assets/       Logo, bannière et capture d’écran du Cockpit (SVG et PNG)
 scripts/      Scripts de build, d’icône, de base initiale et de rendu du logo et de la bannière
 build/        Icônes de l’application
-.github/      Workflows GitHub Actions (intégration continue), Dependabot, modèles d’issues et de pull request
+.github/      Workflows GitHub Actions (intégration continue, publication de la release), Dependabot, modèles d’issues et de pull request
 CHANGELOG.md  Journal des modifications
 SECURITY.md   Politique de sécurité et de signalement des vulnérabilités
 CONTRIBUTING.md  Guide de contribution et de développement
@@ -122,6 +122,7 @@ CONTRIBUTING.md  Guide de contribution et de développement
 ## Qualité et intégration continue
 
 - **Intégration continue** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) : sur chaque poussée vers `main`, chaque pull request et à la demande, un runner Windows avec Node.js 24 installe les dépendances (`npm ci`), vérifie les types (`npm run typecheck`), lance les 65 tests Vitest (`npm test`) et construit l’application (`npm run build`).
+- **Publication de la release** ([`.github/workflows/release.yml`](.github/workflows/release.yml)) : sur chaque tag `v*`, un runner Windows avec Node.js 24 vérifie que le tag correspond à la version de `package.json`, construit les installeurs Setup et Portable avec l’instance Pilotis Cloud hébergée intégrée, puis les joint automatiquement à la release GitHub du tag (`Pilotis-Setup-<version>.exe` et `Pilotis-Portable-<version>.exe`). La release est créée avec des notes générées si elle n’existe pas encore.
 - **Dependabot** ([`.github/dependabot.yml`](.github/dependabot.yml)) : mise à jour mensuelle et groupée des dépendances npm et des actions GitHub (mineures et correctifs uniquement ; les versions majeures sont ignorées et examinées manuellement).
 - **Modèles GitHub** : rapport de bug et proposition d’amélioration dans [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/), modèle de pull request dans [`.github/pull_request_template.md`](.github/pull_request_template.md).
 - **Fins de ligne** : normalisées par [`.gitattributes`](.gitattributes).
