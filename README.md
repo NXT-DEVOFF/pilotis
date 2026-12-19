@@ -26,6 +26,14 @@ Version actuelle : **1.3.0**
 - **TeraBox (facultatif)** : connexion par code QR via l’API officielle Open Platform (identifiants délivrés par TeraBox requis ; accès limité au dossier de l’application), liste, envoi, téléchargement et suppression. Détails et limites dans le [manuel d’utilisation](docs/MANUEL_UTILISATION.md).
 - **Design monochrome** : thèmes clair et sombre, nuances d’accent monochromes, densité réglable, interface entièrement en français.
 
+## Aperçu
+
+<p align="center">
+  <img src="assets/screenshot-cockpit.png" alt="Capture d’écran réelle de Pilotis : Cockpit simplifié, Vue globale, 5 projets et 52 tâches de démonstration." width="100%">
+</p>
+
+*Capture réelle de l’application en interface simplifiée : le **Cockpit** et sa **Vue globale** (données de démonstration). Les options avancées affichent 11 widgets.*
+
 ## Tutoriels
 
 Des guides pas à pas complets, en français, pour prendre en main Pilotis :
@@ -84,7 +92,7 @@ deploy/       Dockerfile, docker-compose et service systemd pour un hébergement
 database/     Base SQLite initiale livrée avec l’application (schéma et réglages, sans données)
 docs/         Manuel d’utilisation, documentation technique, synchronisation, sauvegarde, déploiement, tutoriels
 docs/tutoriels/  Tutoriels pas à pas (7 guides + index)
-assets/       Logo et bannière du projet (SVG et PNG)
+assets/       Logo, bannière et capture d’écran du Cockpit (SVG et PNG)
 scripts/      Scripts de build, d’icône, de base initiale et de rendu du logo et de la bannière
 build/        Icônes de l’application
 .github/      Workflows GitHub Actions (intégration continue), Dependabot, modèles d’issues et de pull request
@@ -126,8 +134,9 @@ Au premier lancement, l’application propose de créer un compte ou de se conne
 
 Projet propriétaire — tous droits réservés. Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour les règles de contribution et [SECURITY.md](SECURITY.md) pour le signalement des vulnérabilités.
 
-## Logo et bannière
+## Images du projet
 
+- Capture d’écran : [`assets/screenshot-cockpit.png`](assets/screenshot-cockpit.png) (1440 × 900), Cockpit simplifié avec les données de démonstration.
 - Logo : [`assets/logo.svg`](assets/logo.svg), `assets/logo.png` (512 × 512) et `assets/logo-128.png`.
 - Bannière : [`assets/banner.svg`](assets/banner.svg) et `assets/banner.png` (1280 × 640, format recommandé pour l’aperçu social GitHub : **Settings → Social preview**).
 - Régénérer les PNG depuis les SVG : `node scripts/render-brand.mjs` (utilise `sharp`, dépendance de développement).
