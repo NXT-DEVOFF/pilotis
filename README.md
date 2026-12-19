@@ -136,7 +136,7 @@ Projet propriétaire — tous droits réservés. Voir [CONTRIBUTING.md](CONTRIBU
 
 ## Images du projet
 
-- Capture d’écran : [`assets/screenshot-cockpit.png`](assets/screenshot-cockpit.png) (1440 × 900), Cockpit simplifié avec les données de démonstration.
+- Capture d’écran : [`assets/screenshot-cockpit.png`](assets/screenshot-cockpit.png) (1440 × 996), Cockpit simplifié avec les données de démonstration.
 - Logo : [`assets/logo.svg`](assets/logo.svg), `assets/logo.png` (512 × 512) et `assets/logo-128.png`.
 - Bannière : [`assets/banner.svg`](assets/banner.svg) et `assets/banner.png` (1280 × 640, format recommandé pour l’aperçu social GitHub : **Settings → Social preview**).
 - Régénérer les PNG depuis les SVG : `node scripts/render-brand.mjs` (utilise `sharp`, dépendance de développement).

@@ -28,6 +28,11 @@ Autres scripts utiles : `node scripts/render-brand.mjs` (régénère les PNG du 
 3. Mettez à jour la documentation concernée : `README.md`, `docs/MANUEL_UTILISATION.md`, `docs/DOCUMENTATION_TECHNIQUE.md`, `docs/tutoriels/` et `CHANGELOG.md`.
 4. Ouvrez une pull request avec le modèle proposé et décrivez ce qui change et pourquoi.
 
+## Images et capture d’écran
+
+- **Logo et bannière** : sources SVG dans `assets/`, PNG régénérés par `node scripts/render-brand.mjs`.
+- **Capture du README** (`assets/screenshot-cockpit.png`) : image réelle de l’application, prise dans l’interface simplifiée avec les données de démonstration et un dossier de données temporaire (`PILOTIS_USER_DATA_DIR`), sans compte réel (serveur de synchronisation local temporaire via `PILOTIS_SYNC_URL`). Pour la refaire : lancer l’application avec ces deux variables, créer un compte local, charger les données de démonstration (`system.loadDemoData`), ouvrir le Cockpit, puis capturer la fenêtre sur 1440 px de large avec une hauteur coupant entre la première et la deuxième rangée de widgets (1440 × 996 pour la version 1.3.0). Refaire la capture si l’interface du Cockpit change.
+
 ## Conventions
 
 - **Langue** : interface, messages d’erreur, documentation et commentaires de code en français ; identifiants et noms de fichiers techniques en anglais.
