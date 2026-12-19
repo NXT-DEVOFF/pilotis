@@ -57,17 +57,39 @@ jobs:
             fi
             ls -lh "$fichier"
           done
-      - name: Joindre les installeurs à la release GitHub
+      - name: Joindre les installeurs et compléter les notes de version
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           fichiers=("release/Pilotis-Setup-${VERSION}.exe" "release/Pilotis-Portable-${VERSION}.exe")
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+          dossier_notes="release/.notes-release"
+          mkdir -p "$dossier_notes"
+          corps="${dossier_notes}/corps.md"
+          notes="${dossier_notes}/notes.md"
+          if gh release view "${GITHUB_REF_NAME}" --json body --jq .body > "$corps" 2>/dev/null; then
             # Release déjà présente (brouillon, publiée ou réexécution) : remplace les fichiers du même nom.
             gh release upload "${GITHUB_REF_NAME}" "${fichiers[@]}" --clobber
+            deja_publiee=true
           else
-            # Première publication du tag : crée la release, envoie les fichiers et la publie.
-            gh release create "${GITHUB_REF_NAME}" "${fichiers[@]}" --title "Pilotis ${VERSION}" --generate-notes
+            # Première publication du tag : récupère les notes générées par GitHub.
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+              -f "tag_name=${GITHUB_REF_NAME}" --jq .body > "$corps"
+            deja_publiee=false
+          fi
+          # Ajoute le tableau des téléchargements, les tailles et les empreintes SHA-256 sans écraser le reste des notes.
+          node scripts/make-release-notes.mjs \
+            --version "${VERSION}" \
+            --tag "${GITHUB_REF_NAME}" \
+            --repository "${GITHUB_REPOSITORY}" \
+            --setup "${fichiers[0]}" \
+            --portable "${fichiers[1]}" \
+            --body "$corps" \
+            --output "$notes"
+          if [ "$deja_publiee" = true ]; then
+            gh release edit "${GITHUB_REF_NAME}" --notes-file "$notes"
+          else
+            # Crée la release avec les fichiers et les notes complètes en une seule fois.
+            gh release create "${GITHUB_REF_NAME}" "${fichiers[@]}" --title "Pilotis ${VERSION}" --notes-file "$notes"
           fi
