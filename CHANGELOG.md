@@ -7,10 +7,10 @@ Toutes les modifications notables de Pilotis sont consignées dans ce fichier. L
 ### Ajouté
 
 - **Interface simplifiée par défaut** : 5 rubriques essentielles dans la barre latérale (Cockpit, Mes projets, Tâches, Planning, Paramètres), 6 onglets principaux dans les Paramètres et 5 widgets principaux dans le Cockpit.
-- **Bouton Options avancées** : affiche le mode complet (20 rubriques réparties en 4 familles, 11 onglets dans les Paramètres, 11 widgets dans le Cockpit, plus les pages Tableau de bord, Création de projet, Objectifs et jalons, Calendrier, Kanban, Diagramme de Gantt, Suivi du temps, Budget et finances, Documents, Notes et idées, Productivité, Rapports et statistiques, Automatisations, Notifications et Archives). Le choix est mémorisé localement sur l’ordinateur, sans être synchronisé.
+- **Bouton Options avancées** : affiche le mode complet (5 rubriques essentielles + 15 rubriques avancées réparties en 4 familles, 11 onglets dans les Paramètres, 11 widgets dans le Cockpit, plus les pages Tableau de bord, Création de projet, Objectifs et jalons, Calendrier, Kanban, Diagramme de Gantt, Suivi du temps, Budget et finances, Documents, Notes et idées, Productivité, Rapports et statistiques, Automatisations, Notifications et Archives). Le choix est mémorisé localement sur l’ordinateur, sans être synchronisé.
 - **Barre supérieure épurée** : le chronomètre ne s’affiche que lorsqu’une session est active ; le bouton plein écran dédié est retiré (`F11` reste disponible).
 - **Documentation** : 7 tutoriels pas à pas et leur index dans `docs/tutoriels/`, README complet, logo et bannière dans `assets/`.
-- **Dépôt GitHub** : intégration continue (vérification des types, tests, build), Dependabot, modèles de rapport de bug et de proposition d’amélioration, modèle de pull request, guide de contribution et politique de sécurité.
+- **Dépôt GitHub** : intégration continue (vérification des types, tests, build sous Windows avec Node 24), Dependabot (mises à jour mineures et correctifs groupés, versions majeures ignorées), modèles de rapport de bug et de proposition d’amélioration, modèle de pull request, guide de contribution, politique de sécurité et release `v1.3.0`.
 
 ### Modifié
 

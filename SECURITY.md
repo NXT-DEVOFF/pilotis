@@ -11,10 +11,11 @@
 
 Merci de **ne pas ouvrir d’issue publique** pour signaler une faille de sécurité.
 
-1. Contactez le mainteneur du dépôt (**NXT-DEVOFF**) en privé depuis GitHub (profil du propriétaire du dépôt), ou utilisez le signalement privé de vulnérabilité s’il est proposé dans l’onglet **Security** du dépôt.
-2. Indiquez : la version de Pilotis concernée, la zone touchée (application, serveur de synchronisation, variante Worker, TeraBox), les étapes de reproduction et l’impact estimé.
-3. N’ajoutez aucun secret réel (mot de passe, jeton, identifiant TeraBox) ni aucune donnée personnelle de vos projets. Utilisez un compte de test si possible.
-4. Le mainteneur accuse réception dès que possible, puis vous informe de la correction ou de la décision prise.
+1. Contactez le mainteneur du dépôt (**NXT-DEVOFF**) par le canal privé convenu avec lui. Si l’onglet **Security** du dépôt propose **Report a vulnerability**, utilisez ce formulaire : il transmet le rapport en privé.
+2. Si aucun canal privé n’est disponible, ouvrez une issue intitulée « Vulnérabilité à signaler » **sans aucun détail technique**, pour demander un échange privé.
+3. Dans le rapport privé, indiquez : la version de Pilotis concernée, la zone touchée (application, serveur de synchronisation, variante Worker, TeraBox), les étapes de reproduction et l’impact estimé.
+4. N’ajoutez aucun secret réel (mot de passe, jeton, identifiant TeraBox) ni aucune donnée personnelle de vos projets. Utilisez un compte de test si possible.
+5. Le mainteneur accuse réception dès que possible, puis vous informe de la correction ou de la décision prise.
 
 ## Périmètre
 
@@ -34,7 +35,7 @@ Ne sont pas concernés : les vulnérabilités propres aux services tiers (TeraBo
 - **Changement de mot de passe** : les autres sessions et appareils sont déconnectés.
 - **Déconnexion et suppression de compte** : le cache local et les sauvegardes Pilotis de l’ordinateur sont supprimés ; la suppression de compte efface les données du serveur (sur le serveur hébergé, Cloudflare D1 peut conserver un historique de restauration jusqu’à 7 jours).
 - **TeraBox** : identifiants d’application et jetons stockés uniquement sur l’ordinateur (`%APPDATA%\Pilotis\terabox.json`), secrets chiffrés par Windows (`safeStorage`), jamais synchronisés ni journalisés. L’accès est limité au dossier réservé à l’application dans TeraBox.
-- **Dépôt** : aucun secret, jeton ou fichier `.env` n’est versionné ; `.gitignore` exclut `.env` et `.env.*` (sauf `.env.example`). L’intégration continue exécute la vérification des types, les tests et le build sur chaque poussée.
+- **Dépôt** : aucun secret, jeton ou fichier `.env` n’est versionné ; `.gitignore` exclut `.env` et `.env.*` (sauf `.env.example`). L’intégration continue exécute la vérification des types, les tests et le build sur chaque poussée vers `main`, chaque pull request et à la demande.
 
 ## Bonnes pratiques pour les utilisateurs
 
