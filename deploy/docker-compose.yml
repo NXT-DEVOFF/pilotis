@@ -1,0 +1,37 @@
+# Déploiement clé en main : serveur Pilotis + HTTPS automatique (Caddy).
+# 1. Copiez dist-server/server.mjs (ou resources/server/server.mjs) dans ce dossier sous le nom « server.mjs ».
+# 2. Créez un fichier .env dans ce dossier contenant : DOMAIN=sync.mondomaine.fr
+# 3. Lancez depuis ce dossier : docker compose up -d --build
+services:
+  pilotis-sync:
+    build: .
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      PILOTIS_SERVER_DATA: /data
+      PILOTIS_SERVER_BACKUP_HOURS: ${PILOTIS_SERVER_BACKUP_HOURS:-24}
+    volumes:
+      - pilotis-data:/data
+    expose:
+      - "8787"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - pilotis-sync
+    environment:
+      DOMAIN: ${DOMAIN:?Créez un fichier .env avec DOMAIN=sync.mondomaine.fr}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pilotis-data:
+  caddy-data:
+  caddy-config:

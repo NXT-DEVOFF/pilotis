@@ -1,0 +1,7 @@
+{
+  "siteId": "88555265-e095-4206-bf8c-dfabd52467ca",
+  "name": "pilotis-cloud",
+  "previewUrl": "https://pilotis-cloud-7nynde-preview.freebuff.site",
+  "productionUrl": "https://pilotis-cloud-7nynde.freebuff.site",
+  "bindings": { "d1": "DB", "r2": "FILES" }
+}

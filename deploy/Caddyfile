@@ -1,0 +1,6 @@
+# Reverse proxy HTTPS pour Pilotis (Caddy obtient et renouvelle le certificat seul).
+# DOMAIN est fourni par la variable d’environnement du service Caddy.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy pilotis-sync:8787
+}

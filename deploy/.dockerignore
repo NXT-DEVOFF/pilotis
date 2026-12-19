@@ -1,0 +1,3 @@
+# Contexte minimal : seul le serveur autonome est envoyé au moteur Docker.
+*
+!server.mjs

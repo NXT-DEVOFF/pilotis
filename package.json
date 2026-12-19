@@ -1,0 +1,132 @@
+{
+  "name": "pilotis",
+  "productName": "Pilotis",
+  "version": "1.3.0",
+  "description": "Pilotis — logiciel de gestion, d'organisation et de pilotage de projets pour Windows",
+  "author": "Pilotis",
+  "license": "Propriétaire",
+  "private": true,
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:renderer": "vite --host 127.0.0.1 --port 5173",
+    "dev:electron": "cross-env PILOTIS_DEV=1 electron .",
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,green \"npm:dev:renderer\" \"wait-on tcp:5173 && npm run build:electron && npm run dev:electron\"",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:server": "node scripts/build-server.mjs",
+    "server": "npm run build:server && node dist-server/server.mjs",
+    "server:start": "node dist-server/server.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "icon": "node scripts/make-icon.mjs",
+    "db:initial": "node scripts/make-initial-db.mjs",
+    "dist": "npm run build && npm run build:server && npm run icon && electron-builder --win nsis portable --x64",
+    "dist:dir": "npm run build && npm run build:server && npm run icon && electron-builder --win dir --x64",
+    "preview:app": "electron .",
+    "build:worker": "node scripts/build-worker.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "adm-zip": "^0.6.1",
+    "framer-motion": "^15.0.3",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "three": "^0.187.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.pilotis.projects",
+    "productName": "Pilotis",
+    "copyright": "Copyright © 2026 Pilotis",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "database",
+        "to": "database"
+      },
+      {
+        "from": "docs",
+        "to": "docs"
+      },
+      {
+        "from": "dist-server",
+        "to": "server"
+      },
+      {
+        "from": "deploy",
+        "to": "deploy"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Pilotis-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pilotis",
+      "uninstallDisplayName": "Pilotis — Gestion de projets",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "Pilotis-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Pilotis-Portable-${version}.${ext}"
+    }
+  }
+}

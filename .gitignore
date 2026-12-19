@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+dist-server/
+server-data/
+deploy/server.mjs
+deploy/.env
+release/
+.dev-data/
+.qa/
+*.log
+.DS_Store
+.freebuff/
+*.db-wal
+*.db-shm
+*.db-journal

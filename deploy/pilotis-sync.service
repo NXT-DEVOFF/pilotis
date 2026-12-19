@@ -1,0 +1,25 @@
+[Unit]
+Description=Pilotis — serveur de comptes et de synchronisation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pilotis
+Group=pilotis
+WorkingDirectory=/opt/pilotis
+ExecStart=/usr/bin/node /opt/pilotis/server.mjs
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=PILOTIS_SERVER_DATA=/var/lib/pilotis
+Environment=PILOTIS_SERVER_BACKUP_HOURS=24
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/pilotis
+
+[Install]
+WantedBy=multi-user.target
