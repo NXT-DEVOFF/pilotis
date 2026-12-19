@@ -5,6 +5,9 @@ dist-server/
 server-data/
 deploy/server.mjs
 deploy/.env
+.env
+.env.*
+!.env.example
 release/
 .dev-data/
 .qa/

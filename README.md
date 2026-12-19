@@ -9,7 +9,7 @@ Version actuelle : **1.3.0**
 - **Interface simplifiée par défaut** : 5 rubriques essentielles dans la barre latérale, 6 onglets principaux dans les Paramètres et 5 widgets principaux dans le Cockpit. Le bouton **Options avancées** active le mode complet (20 rubriques, 11 onglets, 11 widgets). Le choix est mémorisé sur l’ordinateur, sans être synchronisé.
 - **Compte et synchronisation** : chaque appareil garde un cache SQLite local (fonctionne hors ligne) et se synchronise avec un serveur Pilotis Cloud (Node.js ou Cloudflare Workers + D1 + R2). Voir [docs/SYNCHRONISATION.md](docs/SYNCHRONISATION.md).
 - **Sauvegardes et restauration** : sauvegardes automatiques et manuelles, sauvegardes de sécurité avant toute opération sensible, export/import complet ZIP, vérification d’intégrité. Voir [docs/SAUVEGARDE_RESTAURATION.md](docs/SAUVEGARDE_RESTAURATION.md).
-- **TeraBox (facultatif)** : connexion au compte TeraBox par code QR avec l’API officielle Open Platform, liste, envoi, téléchargement et suppression dans le dossier réservé à l’application. L’accès à l’API nécessite des identifiants délivrés par TeraBox après approbation (`client_id`, `client_secret`, `private_secret`) et l’API officielle ne donne accès qu’au dossier de l’application (`/From: Other Applications/Pilotis`), pas à tout le compte TeraBox. Les identifiants et jetons restent chiffrés localement et ne sont jamais synchronisés.
+- **TeraBox (facultatif)** : connexion par code QR via l’API officielle Open Platform (identifiants délivrés par TeraBox requis ; accès limité au dossier de l’application), liste, envoi, téléchargement et suppression. Détails et limites dans le [manuel d’utilisation](docs/MANUEL_UTILISATION.md).
 - **Design monochrome** : thèmes clair et sombre, nuances d’accent monochromes, densité réglable, interface entièrement en français.
 
 ## Technologies
@@ -25,7 +25,7 @@ Version actuelle : **1.3.0**
 ## Prérequis
 
 - Windows 10 ou 11 (x64)
-- Node.js 24 ou plus récent (testé avec Node 24 ; `node:sqlite` est requis)
+- Node.js 22.5 ou plus récent (testé avec Node 24 ; `node:sqlite` est requis)
 - npm
 
 ## Démarrage
@@ -36,8 +36,8 @@ npm run dev          # Vite (127.0.0.1:5173) + Electron en développement
 npm test             # 65 tests Vitest
 npm run typecheck    # Vérification TypeScript (interface + processus principal)
 npm run build        # Build du rendu et des bundles Electron
-npm run dist         # Build complet + installateur NSIS + fichier portable dans release/
-PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site npm run dist   # idem avec l’instance Pilotis Cloud hébergée par défaut
+npm run dist         # Build complet + installateur NSIS + fichier portable dans release/ (serveur par défaut : http://127.0.0.1:8787)
+PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site npm run dist   # même build avec l’instance Pilotis Cloud hébergée intégrée par défaut
 ```
 
 Autres scripts : `npm run build:server` (serveur Node.js), `npm run build:worker` (variante Cloudflare Workers), `npm run db:initial` (base initiale), `npm run icon` (icônes).
@@ -69,7 +69,7 @@ build/        Icônes de l’application
 
 ## Compte et synchronisation
 
-Au premier lancement, l’application propose de créer un compte ou de se connecter. Les données sont rattachées au compte et synchronisées sur tous les appareils ; le cache local est supprimé à la déconnexion. Le serveur utilisé par défaut est l’instance Pilotis Cloud hébergée (`https://pilotis-cloud-7nynde.freebuff.site`) ; une autre adresse peut être saisie sur l’écran d’accueil pour utiliser votre propre serveur (voir [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)).
+Au premier lancement, l’application propose de créer un compte ou de se connecter. Les données sont rattachées au compte et synchronisées sur tous les appareils ; le cache local est supprimé à la déconnexion. Une compilation depuis les sources utilise par défaut le serveur local `http://127.0.0.1:8787` ; les installeurs publiés sont compilés avec `PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site` pour utiliser l’instance Pilotis Cloud hébergée. L’adresse reste modifiable sur l’écran d’accueil pour utiliser votre propre serveur (voir [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)).
 
 ## Sécurité et confidentialité
 

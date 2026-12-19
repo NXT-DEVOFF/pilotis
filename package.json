@@ -6,6 +6,9 @@
   "author": "Pilotis",
   "license": "Propriétaire",
   "private": true,
+  "engines": {
+    "node": ">=22.5"
+  },
   "main": "dist-electron/main.cjs",
   "scripts": {
     "dev:renderer": "vite --host 127.0.0.1 --port 5173",
