@@ -45,7 +45,7 @@ La fiche projet regroupe 15 onglets : **Vue d’ensemble**, **Tâches**, **Phase
 
 ### Avec le formulaire complet
 
-1. Cliquez sur **Nouvelle tâche** : bouton bleu en haut à droite de toutes les pages, ou bouton de la page **Tâches**. Le raccourci `Ctrl+Maj+N` fait la même chose.
+1. Cliquez sur **Nouvelle tâche** : bouton en haut à droite de toutes les pages, ou bouton de la page **Tâches**. Le raccourci `Ctrl+Maj+N` fait la même chose.
 2. Remplissez le formulaire **Nouvelle tâche** :
    - **Nom** de la tâche (par exemple `Rédiger le cahier des charges`) ;
    - **Description**, **Projet**, **Phase**, éventuellement **Tâche parente** pour créer une sous-tâche ;
@@ -64,7 +64,7 @@ La fiche projet regroupe 15 onglets : **Vue d’ensemble**, **Tâches**, **Phase
 
 ### Sous-tâches et dépendances
 
-- Ouvrez une tâche et créez une sous-tâche depuis sa fiche (**Nouvelle sous-tâche**). Les sous-tâches s’affichent en arborescence dans la page **Tâches**.
+- Depuis la page **Tâches** ou la fiche d’un projet, ouvrez le menu d’actions d’une tâche et choisissez **Ajouter une sous-tâche** : le formulaire s’intitule **Nouvelle sous-tâche**. Les sous-tâches s’affichent en arborescence dans la page **Tâches**.
 - Une tâche dont un prérequis n’est pas terminé est signalée **En attente de prérequis**.
 - À la clôture d’une tâche récurrente, la tâche suivante est créée automatiquement.
 

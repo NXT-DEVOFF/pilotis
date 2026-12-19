@@ -26,7 +26,7 @@ Points importants :
 
 1. Ouvrez **Paramètres → Compte & synchro**.
 2. Consultez la carte **Synchronisation du compte** :
-   - **État** : Synchronisé, Synchronisation…, Hors ligne ou Erreur ;
+   - **État** : Synchronisé, Synchronisation…, Hors ligne ou Erreur de synchronisation ;
    - **Dernière synchronisation** : date et heure du dernier échange réussi ;
    - **Serveur** : `https://pilotis-cloud-7nynde.freebuff.site`.
 3. Pour forcer un échange immédiat, cliquez sur **Synchroniser maintenant**.

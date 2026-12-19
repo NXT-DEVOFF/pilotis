@@ -82,9 +82,9 @@ Une fois connecté, la carte affiche les informations du compte : **Compte TeraB
 La carte **Fichiers TeraBox** s’affiche quand le compte est connecté.
 
 - **Parcourir** : cliquez sur un dossier pour l’ouvrir ; **Dossier parent** remonte d’un niveau ; **Rafraîchir** recharge la liste.
-- **Envoyer un fichier** : cliquez sur **Envoyer un fichier…**, choisissez un fichier sur l’ordinateur (taille maximale **4 Go** par fichier). La progression s’affiche pendant l’envoi ; le fichier apparaît ensuite dans la liste. Un fichier identique déjà présent n’est pas renvoyé.
+- **Envoyer un fichier** : cliquez sur **Envoyer un fichier…**, choisissez un fichier sur l’ordinateur (taille maximale **4 Go** par fichier). Le bouton affiche **Envoi en cours…** pendant l’envoi ; le fichier apparaît ensuite dans la liste. Un fichier identique déjà présent n’est pas renvoyé.
 - **Télécharger** : sur la ligne d’un fichier, cliquez sur **Télécharger**, puis choisissez le dossier de destination sur l’ordinateur. Le fichier n’est jamais exécuté automatiquement.
-- **Supprimer** : cliquez sur l’icône corbeille sur la ligne du fichier, puis confirmez. Le fichier est supprimé du dossier TeraBox (il reste récupérable dans la corbeille TeraBox selon ses propres règles).
+- **Supprimer** : cliquez sur l’icône corbeille sur la ligne du fichier, puis confirmez. Le fichier est supprimé du dossier TeraBox.
 
 > **4 Go maximum.** Un fichier plus volumineux est refusé avant l’envoi. Pour un projet très lourd, découpez-le ou utilisez une autre solution.
 
@@ -99,9 +99,8 @@ Dans **Paramètres → TeraBox**, carte **TeraBox — connexion et fichiers de l
 
 À noter :
 
-- **Se déconnecter de Pilotis** retire l’autorisation TeraBox de cet ordinateur (les identifiants d’application sont conservés localement, il faudra rescanner le code QR après reconnexion).
-- **Supprimer votre compte Pilotis** révoque l’autorisation TeraBox et efface les identifiants et jetons enregistrés sur cet ordinateur.
-- Les jetons sont stockés localement dans `%APPDATA%\Pilotis\terabox.json`.
+- **Se déconnecter de Pilotis** ou **supprimer votre compte Pilotis** retire l’autorisation TeraBox de cet ordinateur : les jetons sont effacés, mais les identifiants d’application et le dossier restent enregistrés localement (il faudra rescanner le code QR après reconnexion). Pour tout effacer, utilisez **Supprimer la configuration**.
+- Les identifiants et les jetons sont stockés localement dans `%APPDATA%\Pilotis\terabox.json` (secrets chiffrés par Windows).
 
 ---
 
@@ -120,7 +119,7 @@ Dans **Paramètres → TeraBox**, carte **TeraBox — connexion et fichiers de l
 
 ## Vérification finale
 
-- [ ] Les identifiants d’application sont enregistrés localement (carte **Identifiants d’application TeraBox**).
+- [ ] Les identifiants d’application sont enregistrés localement (message « Identifiants d’application enregistrés »).
 - [ ] La pastille **Connecté** apparaît, avec le compte autorisé et la date de fin d’autorisation.
 - [ ] La carte **Fichiers TeraBox** liste le contenu du dossier de l’application.
 - [ ] Un fichier d’essai envoyé depuis Pilotis est visible dans la liste, puis récupérable avec **Télécharger**.

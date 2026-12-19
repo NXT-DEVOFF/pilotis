@@ -26,17 +26,17 @@ Toutes les fonctions restent disponibles : la recherche (`Ctrl+K`), les raccourc
 
 Le mode complet s’active immédiatement :
 
-- **Barre latérale** : 20 rubriques regroupées en 4 familles :
-  - **Pilotage** : Cockpit, Tableau de bord, Mes projets, Création de projet, Tâches, Objectifs ;
-  - **Planification** : Planning, Calendrier, Kanban, Diagramme de Gantt, Suivi du temps ;
-  - **Ressources** : Budget et finances, Documents, Notes et idées ;
-  - **Outils** : Productivité, Rapports et statistiques, Automatisations, Notifications, Archives.
+- **Barre latérale** : les 5 rubriques essentielles (Cockpit, Mes projets, Tâches, Planning, Paramètres) + 15 rubriques avancées réparties en 4 familles :
+  - **Pilotage** : Tableau de bord, Création de projet ;
+  - **Travail** : Objectifs et jalons, Calendrier, Kanban, Diagramme de Gantt ;
+  - **Suivi & ressources** : Suivi du temps, Budget et finances, Documents, Notes et idées ;
+  - **Analyse & système** : Productivité, Rapports et statistiques, Automatisations, Notifications, Archives.
 - **Paramètres** : 6 onglets principaux + 5 onglets avancés (Progression & santé, Productivité, Notifications, Profils, Modèles).
 - **Cockpit** : 11 widgets au lieu de 5.
 
-Le bouton **Options avancées** reste affiché quand le mode est actif : cliquez de nouveau dessus pour **replier** la barre latérale (le mode complet reste actif) et retrouver une navigation plus légère.
+Le bouton **Options avancées** reste affiché quand le mode est actif : cliquez de nouveau dessus pour **replier** les rubriques avancées et revenir au mode simplifié (le Cockpit revient alors à 5 widgets).
 
-> **Mémorisation.** Le choix du mode complet est enregistré sur cet ordinateur uniquement (réglage local). Il n’est pas synchronisé avec vos autres appareils. Une page avancée s’ouvre toujours avec sa rubrique visible dans la barre latérale, même si celle-ci est repliée.
+> **Mémorisation.** Le choix du mode complet est enregistré sur cet ordinateur uniquement (réglage local). Il n’est pas synchronisé avec vos autres appareils. Lorsque vous arrivez sur une page avancée (raccourci clavier, lien depuis une fiche, notification), la barre latérale s’ouvre automatiquement pour afficher la famille correspondante.
 
 ---
 
@@ -52,8 +52,8 @@ Le bouton **Options avancées** reste affiché quand le mode est actif : cliquez
 ## Étape 4 — Régler les formats et le comportement général
 
 1. Ouvrez **Paramètres → Général & formats**.
-2. Réglez la **Devise**, le **Format des dates** et le **Premier jour de la semaine**.
-3. Choisissez le **Mode de progression par défaut** appliqué aux nouveaux projets et la taille de police.
+2. Réglez le **Symbole monétaire** (EUR, USD, GBP, CHF, CAD ou XAF), le **Format des dates** et le **Premier jour de la semaine** (lundi ou dimanche).
+3. Choisissez le **Mode de progression par défaut** proposé lors de la création d’un nouveau projet.
 4. Cliquez sur **Enregistrer les préférences**.
 
 ---
@@ -66,7 +66,7 @@ Un profil mémorise une partie de vos réglages pour les réappliquer en un clic
 2. Ouvrez **Paramètres → Profils** (onglet avancé).
 3. Cliquez sur **Enregistrer la configuration actuelle** et donnez un nom au profil (par exemple `Travail` ou `Personnel`).
 4. Pour appliquer un profil, cliquez sur **Appliquer ce profil** sur sa ligne.
-5. Vous pouvez aussi supprimer un profil. Le bouton **Restaurer les paramètres par défaut** remet les réglages d’origine (thème, formats, modules) sans effacer vos projets ni vos tâches.
+5. Vous pouvez aussi supprimer un profil. Le bouton **Restaurer les paramètres par défaut** remet les réglages d’origine (thème, couleurs, dispositions du Cockpit, règles de santé, pondérations de productivité et préférences) sans effacer vos projets, vos tâches ni vos autres données.
 
 > Les onglets avancés **Progression & santé**, **Productivité**, **Notifications** et **Modèles** servent respectivement à régler les seuils de santé des projets, les règles de calcul du score de productivité, les notifications Windows et les modèles de tâches et de projet.
 
@@ -79,13 +79,13 @@ Un profil mémorise une partie de vos réglages pour les réappliquer en un clic
 | `Ctrl+K` | Ouvrir la recherche globale |
 | `Ctrl+Maj+N` | Créer une nouvelle tâche |
 | `Ctrl+Maj+P` | Créer un nouveau projet |
-| `Alt+1` à `Alt+9` | Ouvrir une rubrique de la barre latérale (dans l’ordre affiché) |
+| `Alt+1` à `Alt+9` | Ouvrir une rubrique : 1 Cockpit, 2 Tableau de bord, 3 Mes projets, 4 Création de projet, 5 Tâches, 6 Planning, 7 Calendrier, 8 Kanban, 9 Diagramme de Gantt |
 | `Ctrl+/` | Afficher l’aide des raccourcis clavier |
 | `F11` | Passer en plein écran / revenir en mode fenêtre |
-| `Échap` | Fermer la fenêtre ou le panneau en cours |
-| `Entrée` | Valider (formulaire ouvert dans une fenêtre, recherche…) |
+| `Échap` | Fermer une fenêtre, un menu ou la recherche |
+| `Entrée` | Valider un formulaire ou une recherche |
 
-**Recherche globale (`Ctrl+K`)** : saisissez quelques lettres d’un projet, d’une tâche, d’un jalon, d’un document ou d’une note, puis utilisez les flèches et `Entrée` pour ouvrir le résultat. En interface simplifiée, les pages masquées restent accessibles de cette façon.
+**Recherche globale (`Ctrl+K`)** : saisissez quelques lettres d’un projet, d’une tâche, d’un jalon, d’un document, d’une note, d’un objectif, d’une transaction ou d’un événement, puis utilisez les flèches et `Entrée` pour ouvrir le résultat. La recherche porte sur vos données, pas sur les pages de l’application : pour ouvrir une rubrique, utilisez la barre latérale ou les raccourcis `Alt+1` à `Alt+9`.
 
 ---
 
@@ -99,7 +99,7 @@ Un profil mémorise une partie de vos réglages pour les réappliquer en un clic
 
 ## Vérification finale
 
-- [ ] Le bouton **Options avancées** affiche 20 rubriques, 11 onglets dans Paramètres et 11 widgets dans le Cockpit.
+- [ ] Le bouton **Options avancées** affiche 15 rubriques avancées en 4 familles (20 rubriques au total avec les 5 essentielles), 11 onglets dans Paramètres et 11 widgets dans le Cockpit.
 - [ ] Le thème, la nuance d’accent ou la densité choisis dans **Apparence** s’appliquent immédiatement.
 - [ ] Un profil enregistré puis appliqué modifie bien les réglages concernés.
 - [ ] `Ctrl+K` ouvre la recherche, `Ctrl+Maj+N` ouvre **Nouvelle tâche** et `Ctrl+/` affiche l’aide des raccourcis.

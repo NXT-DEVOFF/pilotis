@@ -77,7 +77,7 @@ Le suivi du temps se trouve dans **Options avancées → Suivi du temps**.
 Ces rubriques se trouvent dans **Options avancées** :
 
 - **Productivité** : score sur 100 calculé sur 7 jours (tâches terminées, objectifs atteints, efficacité du temps, régularité, respect des échéances). La page propose aussi un **mode concentration** (minuteur travail/pause), une boîte de réception de tâches rapides, la matrice d’Eisenhower, les favoris et le journal de bord. Les pondérations se règlent dans **Paramètres → Options avancées → Productivité**.
-- **Rapports et statistiques** : 9 types de rapports (Synthèse, Par projet, Par période, Par catégorie, Par statut, Par priorité, Temps, Budget, Progression & productivité). Choisissez les filtres puis exportez en **PDF**, **Excel (.xlsx)**, **CSV** ou **HTML**.
+- **Rapports et statistiques** : 5 types de rapports (**Synthèse générale**, **Projets**, **Tâches**, **Temps & budget**, **Productivité**). Choisissez les filtres (projet, période, statut des tâches, priorité, statut des projets, catégorie), puis exportez en **PDF**, **Excel (.xlsx)**, **CSV** ou **HTML**.
 - **Documents** : importez des PDF, images et documents (une copie gérée est conservée, l’original n’est jamais modifié), ajoutez des liens externes, classez par dossiers et rattachez au projet.
 - **Notes et idées** : note rapide, journal de bord, compte rendu, idée ou note privée, avec épinglage et tags.
 - **Budget et finances** : transactions de dépense ou de revenu, justificatifs joints, alertes de dépassement.

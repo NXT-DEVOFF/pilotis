@@ -107,3 +107,4 @@ Projet propriétaire — tous droits réservés.
 
 - Logo : [`assets/logo.svg`](assets/logo.svg), `assets/logo.png` (512 × 512) et `assets/logo-128.png`.
 - Bannière : [`assets/banner.svg`](assets/banner.svg) et `assets/banner.png` (1280 × 640, format recommandé pour l’aperçu social GitHub : **Settings → Social preview**).
+- Régénérer les PNG depuis les SVG : `node scripts/render-brand.mjs` (utilise `sharp`, dépendance de développement).

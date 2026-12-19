@@ -13,7 +13,7 @@
 3. Ne saisissez jamais une adresse locale ou une adresse d’exemple : elle ne peut pas fonctionner pour un usage normal.
 4. Cliquez de nouveau sur **Se connecter** ou **Créer mon compte**.
 
-### « Trop de tentatives, veuillez réessayer plus tard »
+### « Trop de tentatives. Réessayez dans quelques minutes. »
 
 Le serveur limite temporairement les tentatives de connexion. Attendez quelques minutes, puis réessayez avec le bon mot de passe.
 
@@ -35,7 +35,7 @@ Saisissez deux fois le même mot de passe. Le mot de passe doit contenir au moin
 
 ### Où voir l’état de la synchronisation ?
 
-En bas de la barre latérale (à côté de votre nom) et dans **Paramètres → Compte & synchro** : **Synchronisé**, **Synchronisation…**, **Hors ligne**, ou **Erreur**.
+En bas de la barre latérale (à côté de votre nom) et dans **Paramètres → Compte & synchro** : **Synchronisé**, **Synchronisation…**, **Hors ligne** ou **Erreur de synchronisation**.
 
 ### Ma modification n’arrive pas sur l’autre ordinateur
 
@@ -90,7 +90,7 @@ Le mode complet est un réglage **local**, mémorisé sur chaque ordinateur : ac
 
 ### Je ne reçois pas les notifications Windows
 
-Ouvrez **Options avancées → Notifications** (ou **Paramètres → Notifications** en mode complet), vérifiez que l’option **Notifications Windows** est activée, puis autorisez Pilotis dans **Windows → Paramètres → Système → Notifications**.
+Activez **Options avancées** si besoin, ouvrez **Paramètres → Notifications** (onglet avancé), vérifiez que l’option **Notifications Windows** est activée, puis autorisez Pilotis dans **Windows → Paramètres → Système → Notifications**.
 
 ---
 
@@ -98,7 +98,7 @@ Ouvrez **Options avancées → Notifications** (ou **Paramètres → Notificatio
 
 ### Comment récupérer une erreur ou une suppression accidentelle ?
 
-Utilisez **Paramètres → Sauvegardes & système → Sauvegardes disponibles → Restaurer** sur la sauvegarde la plus récente. Une sauvegarde de sécurité est créée avant chaque restauration. Pour les tâches, vérifiez aussi la corbeille dans la page **Tâches**.
+Utilisez **Paramètres → Sauvegardes & système → Sauvegardes disponibles → Restaurer** sur la sauvegarde la plus récente. Une sauvegarde de sécurité est créée avant chaque restauration. Pour les projets ou les tâches mis à la corbeille, ouvrez **Options avancées → Archives** et cliquez sur **Restaurer** sur l’élément concerné.
 
 ### Où sont stockées mes données sur l’ordinateur ?
 
@@ -120,9 +120,9 @@ Mettez chaque projet « Démo — » à la corbeille depuis **Mes projets**, ou 
 
 Lisez les messages affichés sous le bouton **Vérifier l’intégrité** puis restaurez la sauvegarde la plus récente saine. En cas de doute, exportez d’abord une archive complète (**Exporter tout (ZIP)**) avant toute manipulation.
 
-### Mes données augmentent-elles lors d’une mise à jour ?
+### Mes données sont-elles conservées lors d’une mise à jour ?
 
-Non. Une mise à jour (installateur plus récent par-dessus l’ancien) conserve vos données locales et votre compte. Faites tout de même une sauvegarde avant une mise à jour importante.
+Oui. Une mise à jour (installateur plus récent par-dessus l’ancien) conserve vos données locales et votre compte. Faites tout de même une sauvegarde avant une mise à jour importante.
 
 ---
 
