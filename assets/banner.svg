@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151518"/>
+      <stop offset="0.55" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9d9d6"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.82" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="640"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1280" height="640" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1280" height="640" fill="url(#dots)"/>
+    <rect x="0" y="0" width="1280" height="640" fill="url(#glow)"/>
+
+    <!-- Cercle décoratif -->
+    <circle cx="1040" cy="250" r="215" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+    <circle cx="1040" cy="250" r="286" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="2"/>
+
+    <!-- Trois pilotis stylisés -->
+    <line x1="880" y1="416" x2="1200" y2="416" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+    <rect x="904" y="322" width="54" height="94" rx="27" fill="url(#bar)" opacity="0.34"/>
+    <rect x="978" y="250" width="54" height="166" rx="27" fill="url(#bar)" opacity="0.62"/>
+    <rect x="1052" y="178" width="54" height="238" rx="27" fill="url(#bar)"/>
+    <circle cx="1079" cy="142" r="22" fill="#ffffff"/>
+    <circle cx="1079" cy="142" r="22" fill="none" stroke="#0b0b0c" stroke-opacity="0.14" stroke-width="3"/>
+
+    <!-- Logo + nom -->
+    <g transform="translate(88,84) scale(0.148)">
+      <rect x="44" y="44" width="936" height="936" rx="236" fill="#0b0b0c"/>
+      <rect x="44" y="44" width="936" height="936" rx="236" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="10"/>
+      <rect x="252" y="572" width="132" height="252" rx="66" fill="url(#bar)" opacity="0.52"/>
+      <rect x="446" y="442" width="132" height="382" rx="66" fill="url(#bar)" opacity="0.78"/>
+      <rect x="640" y="312" width="132" height="512" rx="66" fill="url(#bar)"/>
+      <circle cx="706" cy="228" r="56" fill="#ffffff"/>
+      <circle cx="706" cy="228" r="56" fill="none" stroke="#0b0b0c" stroke-opacity="0.14" stroke-width="6"/>
+    </g>
+    <text x="268" y="160" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="-2" fill="#ffffff">Pilotis</text>
+    <text x="272" y="204" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="4.2" fill="#a1a1aa">PILOTAGE DE PROJETS · WINDOWS 10/11</text>
+
+    <!-- Accroche -->
+    <text x="88" y="326" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#ffffff">Tous vos projets,</text>
+    <text x="88" y="398" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#d4d4d8">un seul cockpit.</text>
+
+    <!-- Étiquettes de fonctions -->
+    <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#e4e4e7" text-anchor="middle">
+      <rect x="88" y="468" width="128" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="152" y="499">Cockpit</text>
+      <rect x="230" y="468" width="222" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="341" y="499">Projets &amp; tâches</text>
+      <rect x="466" y="468" width="228" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="580" y="499">Planning &amp; Kanban</text>
+      <rect x="708" y="468" width="222" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="819" y="499">Calendrier &amp; Gantt</text>
+
+      <rect x="88" y="528" width="348" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="262" y="559">Synchronisation multi-appareils</text>
+      <rect x="450" y="528" width="152" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="526" y="559">Hors ligne</text>
+      <rect x="616" y="528" width="130" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="681" y="559">TeraBox</text>
+      <rect x="760" y="528" width="206" height="46" rx="23" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="863" y="559">Windows 10/11</text>
+    </g>
+
+    <!-- Pied de bannière -->
+    <text x="88" y="606" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#71717a">github.com/NXT-DEVOFF/pilotis</text>
+    <text x="1192" y="606" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#71717a">v1.3.0 · Édition monochrome</text>
+  </g>
+</svg>

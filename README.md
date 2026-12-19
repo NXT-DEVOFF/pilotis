@@ -1,5 +1,9 @@
 # Pilotis
 
+<p align="center">
+  <img src="assets/banner.png" alt="Pilotis — Tous vos projets, un seul cockpit. Pilotage de projets pour Windows 10/11." width="100%">
+</p>
+
 **Pilotis** est une application de bureau Windows 10/11 de gestion, d’organisation et de pilotage de projets. Elle réunit un Cockpit de synthèse, la gestion complète des projets et des tâches, le planning, le calendrier, le Kanban, le Gantt, le suivi du temps, le budget, les documents, les notes, les objectifs, les risques, les automatisations, les notifications et les rapports — avec un compte utilisateur et une synchronisation multi-appareils, tout en restant utilisable hors ligne.
 
 Version actuelle : **1.3.0**
@@ -11,6 +15,20 @@ Version actuelle : **1.3.0**
 - **Sauvegardes et restauration** : sauvegardes automatiques et manuelles, sauvegardes de sécurité avant toute opération sensible, export/import complet ZIP, vérification d’intégrité. Voir [docs/SAUVEGARDE_RESTAURATION.md](docs/SAUVEGARDE_RESTAURATION.md).
 - **TeraBox (facultatif)** : connexion par code QR via l’API officielle Open Platform (identifiants délivrés par TeraBox requis ; accès limité au dossier de l’application), liste, envoi, téléchargement et suppression. Détails et limites dans le [manuel d’utilisation](docs/MANUEL_UTILISATION.md).
 - **Design monochrome** : thèmes clair et sombre, nuances d’accent monochromes, densité réglable, interface entièrement en français.
+
+## Tutoriels
+
+Des guides pas à pas complets, en français, pour prendre en main Pilotis :
+
+1. [Installer Pilotis et créer son compte](docs/tutoriels/01-installation-et-compte.md)
+2. [Créer son premier projet et ses tâches](docs/tutoriels/02-premier-projet-et-taches.md)
+3. [Utiliser le Cockpit et suivre son activité](docs/tutoriels/03-cockpit-et-suivi-quotidien.md)
+4. [Sauvegardes et synchronisation multi-appareils](docs/tutoriels/04-sauvegardes-et-synchronisation.md)
+5. [Interface simplifiée, options avancées et personnalisation](docs/tutoriels/05-interface-simplifiee-et-personnalisation.md)
+6. [Connecter TeraBox et gérer ses fichiers](docs/tutoriels/06-terabox.md)
+7. [Dépannage et questions fréquentes](docs/tutoriels/07-depannage-et-faq.md)
+
+Index et conventions : [docs/tutoriels/README.md](docs/tutoriels/README.md). Pour l’installation, utilisez l’installateur fourni par l’éditeur (`Pilotis-Setup-1.3.0.exe` ou `Pilotis-Portable-1.3.0.exe`) : le serveur de synchronisation hébergé `https://pilotis-cloud-7nynde.freebuff.site` y est déjà intégré.
 
 ## Technologies
 
@@ -32,12 +50,12 @@ Version actuelle : **1.3.0**
 
 ```bash
 npm install
-npm run dev          # Vite (127.0.0.1:5173) + Electron en développement
+npm run dev          # Vite + Electron en développement
 npm test             # 65 tests Vitest
 npm run typecheck    # Vérification TypeScript (interface + processus principal)
 npm run build        # Build du rendu et des bundles Electron
-npm run dist         # Build complet + installateur NSIS + fichier portable dans release/ (serveur par défaut : http://127.0.0.1:8787)
-PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site npm run dist   # même build avec l’instance Pilotis Cloud hébergée intégrée par défaut
+npm run dist         # Build complet + installateur NSIS + fichier portable dans release/
+PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site npm run dist   # build avec l’instance Pilotis Cloud hébergée intégrée par défaut (recommandé pour les installeurs publiés)
 ```
 
 Autres scripts : `npm run build:server` (serveur Node.js), `npm run build:worker` (variante Cloudflare Workers), `npm run db:initial` (base initiale), `npm run icon` (icônes).
@@ -54,13 +72,16 @@ worker/       Variante Cloudflare Workers du serveur de synchronisation
 sites/        Worker compilé et manifeste de l’instance Pilotis Cloud hébergée
 deploy/       Dockerfile, docker-compose et service systemd pour un hébergement personnel
 database/     Base SQLite initiale livrée avec l’application (schéma et réglages, sans données)
-docs/         Manuel d’utilisation, documentation technique, synchronisation, sauvegarde, déploiement
+docs/         Manuel d’utilisation, documentation technique, synchronisation, sauvegarde, déploiement, tutoriels
+docs/tutoriels/  Tutoriels pas à pas (7 guides + index)
+assets/       Logo et bannière du projet (SVG et PNG)
 scripts/      Scripts de build, d’icône et de base initiale
 build/        Icônes de l’application
 ```
 
 ## Documentation
 
+- [Tutoriels pas à pas](docs/tutoriels/README.md) (7 guides : installation, projets, Cockpit, sauvegardes et synchronisation, personnalisation, TeraBox, dépannage)
 - [Manuel d’utilisation](docs/MANUEL_UTILISATION.md)
 - [Documentation technique](docs/DOCUMENTATION_TECHNIQUE.md)
 - [Guide de synchronisation](docs/SYNCHRONISATION.md)
@@ -69,7 +90,7 @@ build/        Icônes de l’application
 
 ## Compte et synchronisation
 
-Au premier lancement, l’application propose de créer un compte ou de se connecter. Les données sont rattachées au compte et synchronisées sur tous les appareils ; le cache local est supprimé à la déconnexion. Une compilation depuis les sources utilise par défaut le serveur local `http://127.0.0.1:8787` ; les installeurs publiés sont compilés avec `PILOTIS_BUILD_SYNC_URL=https://pilotis-cloud-7nynde.freebuff.site` pour utiliser l’instance Pilotis Cloud hébergée. L’adresse reste modifiable sur l’écran d’accueil pour utiliser votre propre serveur (voir [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)).
+Au premier lancement, l’application propose de créer un compte ou de se connecter. Les données sont rattachées au compte et synchronisées sur tous les appareils ; le cache local est supprimé à la déconnexion. Les installeurs publiés sont compilés avec l’instance Pilotis Cloud hébergée `https://pilotis-cloud-7nynde.freebuff.site`, intégrée par défaut. L’adresse reste modifiable sur l’écran d’accueil pour utiliser votre propre serveur (voir [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)).
 
 ## Sécurité et confidentialité
 
@@ -81,3 +102,8 @@ Au premier lancement, l’application propose de créer un compte ou de se conne
 ## Licence
 
 Projet propriétaire — tous droits réservés.
+
+## Logo et bannière
+
+- Logo : [`assets/logo.svg`](assets/logo.svg), `assets/logo.png` (512 × 512) et `assets/logo-128.png`.
+- Bannière : [`assets/banner.svg`](assets/banner.svg) et `assets/banner.png` (1280 × 640, format recommandé pour l’aperçu social GitHub : **Settings → Social preview**).

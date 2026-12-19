@@ -3,6 +3,8 @@
 **Pilotis** est un logiciel de gestion, d’organisation et de pilotage de projets pour Windows 10 et Windows 11.
 Vos données sont rattachées à votre **compte Pilotis** (adresse e-mail et mot de passe) et synchronisées entre vos ordinateurs par le serveur Pilotis Cloud. Chaque appareil garde un cache local SQLite et les fichiers gérés pour travailler **hors ligne** ; le cache est supprimé à la déconnexion. Voir `SYNCHRONISATION.md` pour la création du compte et l’hébergement du serveur.
 
+> **Tutoriels pas à pas** : des guides complets et illustrés d’exemples sont disponibles dans [tutoriels/README.md](tutoriels/README.md) (installation, premiers projets, Cockpit, sauvegardes et synchronisation, personnalisation, TeraBox, dépannage).
+
 ---
 
 ## 1. Installation et premier démarrage
