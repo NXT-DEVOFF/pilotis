@@ -1,0 +1,10 @@
+# Normalisation des fins de ligne et fichiers binaires
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.woff binary
+*.woff2 binary

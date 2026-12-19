@@ -1,0 +1,49 @@
+name: Proposer une amélioration
+description: Suggérer une évolution ou signaler une idée d’amélioration.
+title: "[Idée] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin ou problème
+      description: Quel usage ou quelle difficulté motive cette idée ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution proposée
+      description: Décrivez le comportement souhaité, si possible avec un exemple concret.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+      description: Solutions de contournement ou autres pistes déjà essayées.
+    validations:
+      required: false
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface concernée
+      options:
+        - Interface simplifiée
+        - Options avancées
+        - Les deux
+        - Documentation
+        - Autre
+    validations:
+      required: false
+  - type: dropdown
+    id: importance
+    attributes:
+      label: Importance pour vous
+      options:
+        - Bloquant
+        - Très utile
+        - Utile
+        - Confort
+    validations:
+      required: false

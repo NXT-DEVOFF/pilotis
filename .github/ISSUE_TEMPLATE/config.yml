@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tutoriels et dépannage
+    url: https://github.com/NXT-DEVOFF/pilotis/tree/main/docs/tutoriels
+    about: Guides pas à pas (installation, projets, Cockpit, sauvegardes, TeraBox, dépannage) à consulter avant d’ouvrir un rapport.
+  - name: Documentation du projet
+    url: https://github.com/NXT-DEVOFF/pilotis/tree/main/docs
+    about: Manuel d’utilisation, documentation technique, synchronisation, sauvegardes et déploiement.

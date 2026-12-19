@@ -4,6 +4,16 @@
   <img src="assets/banner.png" alt="Pilotis — Tous vos projets, un seul cockpit. Pilotage de projets pour Windows 10/11." width="100%">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.3.0-0b0b0c?style=flat-square" alt="Version 1.3.0">
+  <img src="https://img.shields.io/badge/plateforme-Windows%2010%20%2F%2011-0b0b0c?style=flat-square" alt="Windows 10 / 11">
+  <img src="https://img.shields.io/badge/Electron-45-0b0b0c?style=flat-square" alt="Electron 45">
+  <img src="https://img.shields.io/badge/React-19-0b0b0c?style=flat-square" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-5.9-0b0b0c?style=flat-square" alt="TypeScript 5.9">
+  <img src="https://img.shields.io/badge/licence-Propri%C3%A9taire-0b0b0c?style=flat-square" alt="Licence propriétaire">
+  <a href="https://github.com/NXT-DEVOFF/pilotis/actions/workflows/ci.yml"><img src="https://github.com/NXT-DEVOFF/pilotis/actions/workflows/ci.yml/badge.svg?branch=main" alt="Intégration continue"></a>
+</p>
+
 **Pilotis** est une application de bureau Windows 10/11 de gestion, d’organisation et de pilotage de projets. Elle réunit un Cockpit de synthèse, la gestion complète des projets et des tâches, le planning, le calendrier, le Kanban, le Gantt, le suivi du temps, le budget, les documents, les notes, les objectifs, les risques, les automatisations, les notifications et les rapports — avec un compte utilisateur et une synchronisation multi-appareils, tout en restant utilisable hors ligne.
 
 Version actuelle : **1.3.0**
@@ -75,8 +85,12 @@ database/     Base SQLite initiale livrée avec l’application (schéma et rég
 docs/         Manuel d’utilisation, documentation technique, synchronisation, sauvegarde, déploiement, tutoriels
 docs/tutoriels/  Tutoriels pas à pas (7 guides + index)
 assets/       Logo et bannière du projet (SVG et PNG)
-scripts/      Scripts de build, d’icône et de base initiale
+scripts/      Scripts de build, d’icône, de base initiale et de rendu du logo et de la bannière
 build/        Icônes de l’application
+.github/      Workflows GitHub Actions (intégration continue), Dependabot, modèles d’issues et de pull request
+CHANGELOG.md  Journal des modifications
+SECURITY.md   Politique de sécurité et de signalement des vulnérabilités
+CONTRIBUTING.md  Guide de contribution et de développement
 ```
 
 ## Documentation
@@ -87,6 +101,14 @@ build/        Icônes de l’application
 - [Guide de synchronisation](docs/SYNCHRONISATION.md)
 - [Sauvegarde et restauration](docs/SAUVEGARDE_RESTAURATION.md)
 - [Déploiement du serveur](docs/DEPLOIEMENT.md)
+- [Journal des modifications](CHANGELOG.md) · [Politique de sécurité](SECURITY.md) · [Guide de contribution](CONTRIBUTING.md)
+
+## Qualité et intégration continue
+
+- **Intégration continue** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) : sur chaque poussée vers `main`, chaque pull request et à la demande, un runner Windows avec Node.js 24 installe les dépendances (`npm ci`), vérifie les types (`npm run typecheck`), lance les 65 tests Vitest (`npm test`) et construit l’application (`npm run build`).
+- **Dependabot** ([`.github/dependabot.yml`](.github/dependabot.yml)) : mise à jour mensuelle et groupée des dépendances npm (mineures et correctifs) et des actions GitHub.
+- **Modèles GitHub** : rapport de bug et proposition d’amélioration dans [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/), modèle de pull request dans [`.github/pull_request_template.md`](.github/pull_request_template.md).
+- **Fins de ligne** : normalisées par [`.gitattributes`](.gitattributes).
 
 ## Compte et synchronisation
 
@@ -98,10 +120,11 @@ Au premier lancement, l’application propose de créer un compte ou de se conne
 - Mots de passe des comptes hachés côté serveur (scrypt sur le serveur Node.js, PBKDF2-SHA256 sur la variante Worker), jetons de session hachés, sessions de 30 jours.
 - Identifiants et jetons TeraBox stockés uniquement sur l’ordinateur (`%APPDATA%\Pilotis\terabox.json`), secrets chiffrés par Windows (`safeStorage`), jamais synchronisés ni journalisés.
 - Aucun secret, jeton ou fichier `.env` n’est versionné dans ce dépôt.
+- Politique complète et procédure de signalement : [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Projet propriétaire — tous droits réservés.
+Projet propriétaire — tous droits réservés. Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour les règles de contribution et [SECURITY.md](SECURITY.md) pour le signalement des vulnérabilités.
 
 ## Logo et bannière
 
