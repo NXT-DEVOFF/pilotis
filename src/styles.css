@@ -615,8 +615,12 @@ html[data-theme='dark'] .toast-error svg:first-child { color: #ffb4a8; }
 /* ==========================================================================
    Graphiques — rendus en noir et blanc
    ========================================================================== */
-.chart-box { width: 100%; min-width: 0; }
-.recharts-surface { filter: grayscale(1); }
+.chart-box { position: relative; width: 100%; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.chart-svg { display: block; overflow: visible; filter: grayscale(1); border-radius: 8px; }
+.chart-svg:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.chart-tooltip-floating { position: absolute; z-index: 5; pointer-events: none; white-space: normal; max-width: calc(100% - 8px); }
+.chart-tooltip-donut { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; white-space: nowrap; }
 .chart-tooltip { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px; padding: 9px 11px; box-shadow: var(--shadow-lg); font-size: 12px; min-width: 130px; }
 .chart-tooltip-label { color: var(--text-muted); font-size: 11px; margin-bottom: 5px; font-weight: 600; }
 .chart-tooltip-row { display: flex; align-items: center; gap: 7px; padding: 2px 0; color: var(--text-soft); }

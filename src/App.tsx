@@ -11,20 +11,21 @@ import { TaskModal } from './components/TaskModal';
 import { SearchPalette } from './components/SearchPalette';
 import { AuthScreen } from './components/AuthScreen';
 import { CockpitPage } from './pages/CockpitPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { ProjectCreatePage } from './pages/ProjectCreatePage';
-import { TasksPage } from './pages/TasksPage';
-import { PlanningPage } from './pages/PlanningPage';
-import { CalendarPage } from './pages/CalendarPage';
-import { KanbanPage } from './pages/KanbanPage';
-import { GanttPage } from './pages/GanttPage';
-import { GoalsPage } from './pages/GoalsPage';
-import { TimePage } from './pages/TimePage';
-import { BudgetPage } from './pages/BudgetPage';
-import { DocumentsPage } from './pages/DocumentsPage';
-import { NotesPage } from './pages/NotesPage';
-import { NotificationsPage } from './pages/NotificationsPage';
-import { ArchivesPage } from './pages/ArchivesPage';
+// Pages chargées à la demande : le démarrage ne télécharge et n'analyse que le Cockpit.
+const ProjectsPage = React.lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
+const ProjectCreatePage = React.lazy(() => import('./pages/ProjectCreatePage').then((m) => ({ default: m.ProjectCreatePage })));
+const TasksPage = React.lazy(() => import('./pages/TasksPage').then((m) => ({ default: m.TasksPage })));
+const PlanningPage = React.lazy(() => import('./pages/PlanningPage').then((m) => ({ default: m.PlanningPage })));
+const CalendarPage = React.lazy(() => import('./pages/CalendarPage').then((m) => ({ default: m.CalendarPage })));
+const KanbanPage = React.lazy(() => import('./pages/KanbanPage').then((m) => ({ default: m.KanbanPage })));
+const GanttPage = React.lazy(() => import('./pages/GanttPage').then((m) => ({ default: m.GanttPage })));
+const GoalsPage = React.lazy(() => import('./pages/GoalsPage').then((m) => ({ default: m.GoalsPage })));
+const TimePage = React.lazy(() => import('./pages/TimePage').then((m) => ({ default: m.TimePage })));
+const BudgetPage = React.lazy(() => import('./pages/BudgetPage').then((m) => ({ default: m.BudgetPage })));
+const DocumentsPage = React.lazy(() => import('./pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage })));
+const NotesPage = React.lazy(() => import('./pages/NotesPage').then((m) => ({ default: m.NotesPage })));
+const NotificationsPage = React.lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+const ArchivesPage = React.lazy(() => import('./pages/ArchivesPage').then((m) => ({ default: m.ArchivesPage })));
 
 interface ToastItem { id: number; message: string; kind: string }
 
@@ -369,14 +370,20 @@ export function App() {
     document.getElementById('page-scroll')?.scrollTo({ top: 0 });
   }, [page, selectedProjectId, projectTab]);
 
-  // Rafraîchit périodiquement compteur de notifications et chronomètre
+  // Rafraîchit périodiquement le seul compteur de notifications (requête légère, fenêtre visible uniquement).
+  // Le chronomètre est mis à jour localement par l'interface et les changements distants arrivent par « onRefresh ».
+  const signedIn = Boolean(boot?.account?.signedIn);
   useEffect(() => {
-    if (!boot) return;
-    const id = window.setInterval(() => {
-      reloadBootstrap().catch(() => {});
-    }, 60000);
+    if (!signedIn) return;
+    const refreshUnread = () => {
+      if (document.hidden) return;
+      api['notifications.unreadCount']()
+        .then((count) => setUnread((prev) => (prev === count ? prev : count)))
+        .catch(() => {});
+    };
+    const id = window.setInterval(refreshUnread, 60000);
     return () => window.clearInterval(id);
-  }, [boot, reloadBootstrap]);
+  }, [signedIn]);
 
   if (!boot || !settings) {
     return <Splash error={bootError || undefined} onRetry={() => { setBootError(''); void loadBoot(); }} onSceneReady={markSceneReady} />;

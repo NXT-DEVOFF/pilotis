@@ -573,6 +573,7 @@ export function createRoutes(host: AppHost, sync?: AccountService, terabox?: Ter
     // ----------------------------------------------------------------
     'cockpit.get': () => host.getEngine().getCockpit(),
     'notifications.list': () => host.getEngine().notifications.list(),
+    'notifications.unreadCount': () => host.getEngine().notifications.unreadCount(),
     'notifications.markRead': (id: number) => {
       host.getEngine().notifications.markRead(id);
     },

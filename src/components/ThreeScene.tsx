@@ -49,7 +49,8 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
     let dark = readDark();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Plafonné à 1,5 : au-delà, le gain visuel est négligeable face au coût de remplissage GPU.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -99,11 +100,11 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
       return g;
     };
 
-    // Socle en deux niveaux
-    const plinth = new THREE.Mesh(track(new THREE.CylinderGeometry(1.95, 1.95, 0.03, 96)), plinthMat);
+    // Socle en deux niveaux (segments ajustés pour un rendu identique avec moins de sommets)
+    const plinth = new THREE.Mesh(track(new THREE.CylinderGeometry(1.95, 1.95, 0.03, 64)), plinthMat);
     plinth.position.y = -0.965;
     group.add(plinth);
-    const base = new THREE.Mesh(track(new THREE.CylinderGeometry(1.66, 1.66, 0.09, 96)), baseMat);
+    const base = new THREE.Mesh(track(new THREE.CylinderGeometry(1.66, 1.66, 0.09, 64)), baseMat);
     base.position.y = -0.9;
     group.add(base);
 
@@ -116,23 +117,23 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
       { x: 0.82, z: 0.13, h: 0.58, r: 0.095 },
     ];
     for (const p of pillars) {
-      const mesh = new THREE.Mesh(track(new THREE.CylinderGeometry(p.r * 0.94, p.r, p.h, 48, 1)), pillarMat);
+      const mesh = new THREE.Mesh(track(new THREE.CylinderGeometry(p.r * 0.94, p.r, p.h, 32, 1)), pillarMat);
       mesh.position.set(p.x, -0.855 + p.h / 2, p.z);
       group.add(mesh);
     }
 
     // Sphère principale et petite sphère satellites
-    const sphere = new THREE.Mesh(track(new THREE.SphereGeometry(0.25, 64, 48)), chromeMat);
+    const sphere = new THREE.Mesh(track(new THREE.SphereGeometry(0.25, 40, 28)), chromeMat);
     const sphereBaseY = 1.57;
     sphere.position.set(0, sphereBaseY, 0.05);
     group.add(sphere);
 
-    const satellite = new THREE.Mesh(track(new THREE.SphereGeometry(0.065, 32, 24)), chromeMat);
+    const satellite = new THREE.Mesh(track(new THREE.SphereGeometry(0.065, 20, 14)), chromeMat);
     satellite.position.set(-1.25, -0.42, 0.35);
     group.add(satellite);
 
     // Anneau incliné
-    const ring = new THREE.Mesh(track(new THREE.TorusGeometry(1.16, 0.017, 20, 180)), chromeMat);
+    const ring = new THREE.Mesh(track(new THREE.TorusGeometry(1.16, 0.017, 14, 128)), chromeMat);
     ring.position.set(0, 0.16, 0);
     ring.rotation.x = 1.24;
     ring.rotation.y = 0.28;
@@ -165,6 +166,7 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     let inView = true;
+    let focused = document.hasFocus();
     let running = false;
     let raf = 0;
     const io = new IntersectionObserver(
@@ -205,21 +207,28 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
       camera.lookAt(0, 0.42, 0);
       renderer.render(scene, camera);
     };
-    const loop = () => {
+    // 30 images par seconde : la sculpture reste fluide sans mobiliser le processeur en continu.
+    const minFrameMs = 1000 / 30;
+    let lastFrame = 0;
+    const loop = (now: number) => {
       raf = 0;
-      if (!inView || document.hidden) {
+      if (!inView || document.hidden || !focused) {
         running = false;
         return;
       }
-      renderFrame();
+      if (now - lastFrame >= minFrameMs - 1) {
+        lastFrame = now;
+        renderFrame();
+      }
       raf = requestAnimationFrame(loop);
     };
-    // La boucle ne tourne que lorsque la scène est visible (économie CPU/GPU).
+    // La boucle ne tourne que lorsque la scène est visible et que la fenêtre est active (économie CPU/GPU).
     function syncLoop() {
       if (reduced) return;
-      const shouldRun = inView && !document.hidden;
+      const shouldRun = inView && !document.hidden && focused;
       if (shouldRun && !running) {
         running = true;
+        lastFrame = 0;
         raf = requestAnimationFrame(loop);
       } else if (!shouldRun && running) {
         running = false;
@@ -228,7 +237,17 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
       }
     }
     const onVisibility = () => syncLoop();
+    const onFocus = () => {
+      focused = true;
+      syncLoop();
+    };
+    const onBlur = () => {
+      focused = false;
+      syncLoop();
+    };
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('blur', onBlur);
     if (reduced) {
       group.rotation.y = -0.3;
       renderer.render(scene, camera);
@@ -240,6 +259,8 @@ export function MonochromeScene({ variant = 'hero', className, onReady }: { vari
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('blur', onBlur);
       window.removeEventListener('pointermove', onPointerMove);
       io.disconnect();
       ro.disconnect();

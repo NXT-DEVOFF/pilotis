@@ -163,6 +163,15 @@ describe('Pilotis — routes API', () => {
     expect(dialog.showOpenDialog).toHaveBeenCalled();
   });
 
+  it('notifications.unreadCount reflète les notifications non lues sans charger la liste', () => {
+    expect(routes['notifications.unreadCount']()).toBe(0);
+    const created = engine.notify({ type: 'info', title: 'Test', message: 'Notification de test' });
+    expect(created).toBeTruthy();
+    expect(routes['notifications.unreadCount']()).toBe(1);
+    routes['notifications.markRead'](created!.id);
+    expect(routes['notifications.unreadCount']()).toBe(0);
+  });
+
   it('refuse de restaurer une sauvegarde corrompue sans perdre la base courante', async () => {
     const p = engine.projects.create({ name: 'Base courante' });
     fs.mkdirSync(paths.backupDir, { recursive: true });

@@ -385,6 +385,7 @@ export interface PilotisBridge {
   // Cockpit & notifications
   'cockpit.get'(): Promise<CockpitData>;
   'notifications.list'(): Promise<NotificationItem[]>;
+  'notifications.unreadCount'(): Promise<number>;
   'notifications.markRead'(id: number): Promise<void>;
   'notifications.markAllRead'(): Promise<void>;
   'notifications.delete'(id: number): Promise<void>;

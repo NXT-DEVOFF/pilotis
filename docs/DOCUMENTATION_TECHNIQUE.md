@@ -11,7 +11,7 @@ Pilotis est une application de bureau Windows 10/11 construite avec :
 | Design | Feuilles CSS monochromes (noir & blanc), variables CSS `data-theme` / `data-accent` / `data-density` |
 | Animations | Framer Motion 15 (transitions de page, navigation, modales, toasts, widgets) |
 | Scène 3D | Three.js 0.187 (WebGL, sculpture monochrome sur l’écran d’accueil et le Cockpit) |
-| Graphiques | Recharts 3.11 (rendus en niveaux de gris) |
+| Graphiques | SVG natif sans dépendance (`src/components/charts.tsx`), rendus en niveaux de gris |
 | Icônes | lucide-react (trait fin 1,8 px ; pictogrammes vectoriels des projets via `ProjectGlyph`) |
 | Base de données | SQLite via le module natif de Node.js `node:sqlite` (`DatabaseSync`) |
 | Exports | jsPDF 4.2 + jspdf-autotable 5, SheetJS (xlsx) 0.18, HTML et CSV natifs |

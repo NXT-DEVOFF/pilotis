@@ -61,7 +61,7 @@ Index et conventions : [docs/tutoriels/README.md](docs/tutoriels/README.md). Pou
 | Couche | Technologie |
 |---|---|
 | Bureau | Electron 45, esbuild, electron-builder 26 (NSIS + portable) |
-| Interface | React 19, TypeScript 5.9, Vite 8, Framer Motion, Three.js, Recharts, lucide-react |
+| Interface | React 19, TypeScript 5.9, Vite 8, Framer Motion, Three.js, lucide-react, graphiques SVG natifs |
 | Données locales | SQLite via `node:sqlite` (`DatabaseSync`) |
 | Serveur de synchronisation | Node.js + SQLite (`server/`) ou Cloudflare Workers + D1 + R2 (`worker/`, `sites/pilotis-cloud/`) |
 | Tests | Vitest 5 (65 tests : moteur, synchronisation, régressions, API, worker, TeraBox) |

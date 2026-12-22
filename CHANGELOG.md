@@ -14,6 +14,7 @@ Toutes les modifications notables de Pilotis sont consignées dans ce fichier. L
 
 ### Modifié
 
+- **Consommation allégée** : les graphiques sont tracés en SVG léger sans bibliothèque externe (Recharts retiré), les pages autres que le Cockpit sont chargées à la demande, la scène 3D du Cockpit est limitée à 30 images par seconde et mise en pause quand la fenêtre est masquée ou inactive, et le compteur de notifications est rafraîchi par une requête dédiée, uniquement fenêtre visible.
 - Le Cockpit affiche un état vide avec accès à la personnalisation et aux options avancées lorsqu’aucun widget n’est visible.
 - Les Paramètres sont organisés en 6 onglets principaux et 5 onglets avancés (Progression & santé, Productivité, Notifications, Profils, Modèles).
 - Le `.gitignore` exclut les fichiers d’environnement `.env` et `.env.*` (sauf `.env.example`).
