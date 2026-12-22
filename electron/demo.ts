@@ -134,7 +134,9 @@ export function loadDemoData(engine: Engine): void {
       if (mMaquettes) engine.projects.setMilestoneReached(mMaquettes.id, true);
       // Dates de jalons cohérentes
       if (mCahier) db.run('UPDATE milestones SET target_date = ?, reached_at = ? WHERE id = ?', addDays(today, -13), isoAt(addDays(today, -13)), mCahier.id);
-      if (mMaquettes) db.run('UPDATE milestones SET target_date = ?, reached_at = ? WHERE id = ?', addDays(today, -4), isoAt(addDays(today, -4)), mMaquettes.id);
+      // Jalon de la semaine en cours (lundi), quel que soit le jour où la démo est chargée.
+      const monday = startOfWeek(today, 1);
+      if (mMaquettes) db.run('UPDATE milestones SET target_date = ?, reached_at = ? WHERE id = ?', monday, isoAt(monday), mMaquettes.id);
 
       engine.content.saveNote({ projectId: p1.id, title: 'Compte rendu — validation des maquettes', kind: 'report', tags: ['démo', 'client'], content: 'Le client valide les maquettes desktop et mobile.\n\nPoints relevés :\n- Renforcer le contraste du bouton principal.\n- Ajouter un lien vers la page Recrutement dans le pied de page.\n- Prévoir une version anglaise pour la phase 2.\n\nProchaine étape : intégration des pages intérieures.' });
       engine.content.saveNote({ projectId: p1.id, title: 'Journal de bord — semaine en cours', kind: 'journal', tags: ['démo'], content: 'Avancement correct sur l’intégration. Le référencement prend du retard : les contenus définitifs ne sont pas tous disponibles. Relancer le client cette semaine.' });
